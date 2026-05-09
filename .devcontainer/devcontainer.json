@@ -1,0 +1,44 @@
+{
+  "name": "ALL PETS Kiosk",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
+
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "version": "latest",
+      "noVncVersion": "1.4.0",
+      "password": "allpets",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+
+  "forwardPorts": [6080],
+
+  "portsAttributes": {
+    "6080": {
+      "label": "🐾 ALL PETS Kiosk — Click to open desktop",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "remoteEnv": {
+    "DISPLAY": ":1",
+    "PULSE_SERVER": "unix:/run/user/1000/pulse/native",
+    "XDG_RUNTIME_DIR": "/run/user/1000",
+    "QT_QPA_PLATFORM": "xcb",
+    "QT_OPENGL": "software",
+    "QTWEBENGINE_DISABLE_SANDBOX": "1",
+    "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu --disable-gpu-compositing --no-sandbox --disable-dev-shm-usage --use-fake-ui-for-media-stream"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  }
+}
