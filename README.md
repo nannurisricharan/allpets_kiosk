@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🐾 ALL PETS Kiosk — Rocky Pet Advisor
 
 ## Run in GitHub Codespaces (no install needed)
@@ -49,3 +50,7 @@ allpets-kiosk/
 ├── requirements.txt
 └── README.md
 ```
+=======
+# allpets_kiosk
+This repo contains the allpets kiosk demo code
+>>>>>>> 501b61208ec83cff7e8b3738cc12a717987dc5f8
